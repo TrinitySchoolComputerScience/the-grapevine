@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <script src="https://accounts.google.com/gsi/client" async></script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
+    <title>The Grapevine</title>
     <script>
       function decodeJWT(token) {
 
@@ -32,24 +32,69 @@
         console.log("  Profile image URL: " + responsePayload.picture);
         console.log("  Email: " + responsePayload.email);
 
-        const result = await fetch("/verify", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ token: response.credential })});
+        const result = await fetch("/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"},
+          body: JSON.stringify({token: response.credential})
+        });
 
         const data = await result.json();
+
+        if (result.ok) {
+          window.location.href = "/home";
+        } else {
+          alert(data.message);
+        }
         console.log(data.message);
       }
     </script>
   </head>
   <body>
-    <!-- g_id_onload contains Google Identity Services settings -->
-    <div
-      id="g_id_onload"
-      data-auto_prompt="false"
-      data-callback="handleCredentialResponse"
-      data-client_id="467446766677-v3l6bu8o7cp1mpni5o60c8srr6stb6cd.apps.googleusercontent.com"
-    ></div>
-    <!-- g_id_signin places the button on a page and supports customization -->
-    <div class="g_id_signin"
-      data-theme="filled_black"
-      data-text="signup_with"></div>
+    <div id="top-bar">
+      <img src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+
+      <div
+        id="g_id_onload"
+        data-auto_prompt="false"
+        data-callback="handleCredentialResponse"
+        data-client_id="467446766677-v3l6bu8o7cp1mpni5o60c8srr6stb6cd.apps.googleusercontent.com">
+      </div>
+
+      <div class="g_id_signin"
+        data-theme="filled_black"
+        data-text="signin_with">
+      </div>
+    </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+        <div class="marquee-content">
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        </div>
+    </div>
+  </div>
+
+  <h1 id="welcome-to">Welcome to</h1>
+
+  <h1 id="title">THE GRAPEVINE</h1>
+
+  <div>
+    <p id="subtitle">A Trinity Sticker Tag Project</p>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+        <div class="marquee-content">
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        </div>
+    </div>
+  </div>
   </body>
 </html>
