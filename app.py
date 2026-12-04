@@ -1,11 +1,15 @@
-from flask import Flask, request, jsonify, render_template
-from google.oauth2 import id_token
+from flask import Flask, request, jsonify, render_template, session, redirect, url_for
+from google.oauth2 import id_token # run python3 -m pip install google-auth
 from google.auth.transport import requests
+
+import os
 
 app = Flask(__name__)
 
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "4V1Y4N-P4ND4Y")
+
 @app.route("/")
-def home():
+def index():
     return render_template("index.html")
 
 CLIENT_ID = "467446766677-v3l6bu8o7cp1mpni5o60c8srr6stb6cd.apps.googleusercontent.com"
@@ -42,7 +46,16 @@ def verify_user():
     if not approved:
         return jsonify({"message": "Access denied. Use a Trinity account."}), 401
 
+    session["authenticated"] = True
+
     return jsonify({"message": "Access granted. Welcome to the Grapevine."})
+
+@app.route("/home")
+def home():
+    if not session.get("authenticated"):
+        return redirect("/")
+
+    return render_template("home.html")
 
 if __name__ == "__main__":
     app.run(port=3000, debug=True)
