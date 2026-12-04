@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background: black;
+    color: white;
+}
+
+.g_id_signin {
+    display: flex;
+    justify-content: right;
+}
+
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.marquee {
+    font-family: 'Courier New', Courier, monospace;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #02ff00;
+    font-size: 20px;
+}
+
+.marquee-content {
+    padding-top: 80px;
+    padding-right: 10px;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 15s linear infinite;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+#welcome-to {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    justify-self: center;
+    padding-top: 100px;
+    font-size: 40px;
+}
+
+#title {
+    color: #02ff00;
+    font-family: "Press Start 2P", system-ui;
+    justify-self: center;
+    font-size: 50px;
+    margin-bottom: 60px;
+}
+
+#subtitle {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    border-color: white;
+    border-width: 1px;
+    border-radius: 10px;
+    border-style: solid;
+    justify-self: center;
+    padding: 20px;
+    margin-bottom: 60px;
+    font-size: 20px;
+}
