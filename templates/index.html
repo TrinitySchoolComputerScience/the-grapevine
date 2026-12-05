@@ -5,7 +5,30 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
     <title>The Grapevine</title>
     <script>
-      function decodeJWT(token) {
+      let hoverTimer;
+	  window.onload = function() {
+		const logo = document.getElementById("logo-a")
+		logo.addEventListener("mouseenter", function (){
+			hoverTimer = setTimeout(function() {
+				alert("Why are you doing this?");
+			}, 20000);
+		});
+		logo.addEventListener("mouseleave", function(){
+			clearTimeout(hoverTimer);
+		});
+		const subtitle = document.getElementById("subtitle")
+		subtitle.addEventListener("click", function() {
+			let message = prompt("To type or not to type: ")
+			if (message !== null && message.trim() !== "") {
+				subtitle.textContent = message;
+			}
+			if(message.trim().toLowerCase() == "may the odds be ever in your favor.") {
+				alert("Badge Unlocked: Honorable")
+			}
+		})
+	}
+      
+	function decodeJWT(token) {
 
         let base64Url = token.split(".")[1];
         let base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
@@ -52,7 +75,7 @@
   </head>
   <body>
     <div id="top-bar">
-      <img src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+      <img id="logo-a" src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
 
       <div
         id="g_id_onload"
@@ -66,7 +89,7 @@
         data-text="signin_with">
       </div>
     </div>
-
+  <br><br>
   <div class="marquee">
     <div class="marquee-track">
         <div class="marquee-content">

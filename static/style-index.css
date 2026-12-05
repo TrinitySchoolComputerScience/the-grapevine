@@ -8,6 +8,14 @@ body {
 .g_id_signin {
     display: flex;
     justify-content: right;
+    margin-right: 20px;
+}
+
+#logo-a {
+    margin-left: 20px;
+    width: 50px;
+    height: 50px;
+    margin-top: 15px; 
 }
 
 #top-bar {
@@ -23,11 +31,11 @@ body {
     overflow: hidden;
     background: #000;
     color: #02ff00;
-    font-size: 20px;
+    font-size: 30px;
 }
 
 .marquee-content {
-    padding-top: 80px;
+    padding-top: 60px;
     padding-right: 10px;
 }
 
@@ -50,15 +58,15 @@ body {
     color: white;
     font-family: 'Courier New', Courier, monospace;
     justify-self: center;
-    padding-top: 100px;
-    font-size: 40px;
+    padding-top: 200px;
+    font-size: 60px;
 }
 
 #title {
     color: #02ff00;
     font-family: "Press Start 2P", system-ui;
     justify-self: center;
-    font-size: 50px;
+    font-size: 90px;
     margin-bottom: 60px;
 }
 
@@ -71,6 +79,6 @@ body {
     border-style: solid;
     justify-self: center;
     padding: 20px;
-    margin-bottom: 60px;
-    font-size: 20px;
+    margin-bottom: 200px;
+    font-size: 30px;
 }
