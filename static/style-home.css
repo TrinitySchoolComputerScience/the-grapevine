@@ -5,17 +5,90 @@ body {
     color: white;
 }
 
-#logo-a {
-    margin-left: 20px;
-    width: 50px;
-    height: 50px;
-    margin-top: 15px; 
+#profile {
+    display: flex;
+    justify-content: center;
+    margin-right: 30px;
+    padding: 10px;
+    background-color: black;
+    color: white;
+    width: 10%;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 #top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+    padding: 15px;
+    padding-bottom: 0px;
+}
+
+#menu-button {
+    font-size: 50px;
+    color: #02ff00;
+    background-color: black;
+    border-radius: 10px;
+    border-color: white;
+    width: 75px;
+    aspect-ratio: 1;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: black;
+  overflow-x: hidden;
+  padding-top: 60px;
+  transition: 0.5s;
+}
+
+.sidebar a {
+  padding: 20px 20px 20px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #02ff00;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 550;
+  display: block;
+}
+
+.sidebar a:hover {
+  color: #f1f1f1;
+}
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+/* The button used to open the sidebar */
+.openbtn {
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #111;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+}
+
+.openbtn:hover {
+  background-color: #444;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
 }
 
 #title {
@@ -25,10 +98,32 @@ body {
     font-size: 25px;
 }
 
+/* Keep menu and logo next to each other */
+#left-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2;
+}
+
+.sidebar {
+    z-index: 3;
+}
+
 #profile {
-    background-color: black;
-    color: white;
-    padding: 10px;
-    width: 10%;
-    font-family: 'Courier New', Courier, monospace;
+    height: 80px;
+    align-items: center;
+    font-size: 18px;
+    color: #02ff00;
+    font-weight: 600;
 }
