@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grapevine - Player Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="header-left">
+            <img class="menu-button" src="{{ url_for('static', filename='menu.png') }}" alt="Menu">
+            <img class="site-logo" src="{{ url_for('static', filename='logo.png') }}" alt="The Grapevine logo">
+        </div>
+
+        <h1 class="page-title">PLAYER PROFILE</h1>
+
+        <div class="header-username">Arjun Dey</div>
+    </header>
+
+    <main class="page-content">
+        <nav class="year-tabs" aria-label="Player years">
+            <button class="year-button active" type="button" data-year="2024" aria-pressed="true">2024</button>
+            <button class="year-button" type="button" data-year="2025" aria-pressed="false">2025</button>
+            <button class="year-button" type="button" data-year="2026" aria-pressed="false">2026</button>
+            <button class="year-button" type="button" data-year="2027" aria-pressed="false">2027</button>
+        </nav>
+
+        <section class="profile-layout" aria-label="Player overview">
+            <article class="player-card">
+                <div class="player-card-heading">
+                    <h2>Arjun Dey</h2>
+                    <p>Player ID: 1890728523</p>
+                </div>
+                <div class="player-avatar">
+                    <img src="{{ url_for('static', filename='player-example-v2.png') }}" alt="Example player Arjun Dey">
+                </div>
+            </article>
+
+            <div class="year-results" aria-label="Yearly results">
+                <button class="result-card" type="button" data-year="2024">
+                    <span class="result-rank">114th <span>in 2024</span></span>
+                    <span><strong>Survival Time:</strong> 12d 13h 2m</span>
+                    <span><strong>Tagged By:</strong> Kian Farouki</span>
+                </button>
+                <button class="result-card" type="button" data-year="2025">
+                    <span class="result-rank">11th <span>in 2025</span></span>
+                    <span><strong>Survival Time:</strong> 30d 10h 59m</span>
+                    <span><strong>Tagged By:</strong> William "Theo" Lejas</span>
+                </button>
+                <button class="result-card" type="button" data-year="2026">
+                    <span class="result-rank">3rd <span>in 2026</span></span>
+                    <span><strong>Survival Time:</strong> 39d 1h 1m</span>
+                    <span><strong>Tagged By:</strong> Michael Jofin</span>
+                </button>
+                <button class="result-card" type="button" data-year="2027">
+                    <span class="result-rank">1st <span>in 2027</span></span>
+                    <span><strong>Survival Time:</strong> In progress</span>
+                    <span><strong>Tagged By:</strong> Not yet tagged</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="profile-footer">
+            <a class="back-button" href="{{ url_for('home') }}">BACK TO HOMEPAGE <span>»</span></a>
+        </div>
+    </main>
+
+    <!-- This modal stays on the profile page; JavaScript fills it with the selected year's stats. -->
+    <div class="modal-backdrop" id="stats-modal" aria-hidden="true">
+        <section class="stats-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close popup">×</button>
+            <p class="modal-eyebrow">THE GRAPEVINE // YEARLY REPORT</p>
+            <h2 id="modal-title">2024 SEASON</h2>
+            <p class="modal-subtitle" id="modal-subtitle">Player performance breakdown</p>
+
+            <div class="modal-highlight">
+                <span class="highlight-label">FINAL RANK</span>
+                <strong id="modal-rank">114th</strong>
+                <span id="modal-percentile">Top 24% of players</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">SURVIVAL TIME</span>
+                    <strong id="modal-survival">12d 13h 2m</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">PLAYERS COMPETED</span>
+                    <strong id="modal-players">487</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TAGS MADE</span>
+                    <strong id="modal-tags-made">4</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TIMES TAGGED</span>
+                    <strong id="modal-times-tagged">1</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LONGEST STREAK</span>
+                    <strong id="modal-streak">6 days</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">FINAL TAGGED BY</span>
+                    <strong id="modal-tagged-by">Kian Farouki</strong>
+                </div>
+            </div>
+
+            <div class="modal-note">
+                <h3>SEASON SUMMARY</h3>
+                <p id="modal-summary">Arjun finished the season in the top quarter of all competitors.</p>
+            </div>
+            <p class="fiction-note">Example player data — replace these values with your database records.</p>
+        </section>
+    </div>
+
+    <script>
+        // Example data only. Replace these objects with data from your Flask backend later.
+        const seasonStats = {
+            "2024": {
+                rank: "114th",
+                percentile: "Top 24% of players",
+                survival: "12d 13h 2m",
+                players: "487",
+                tagsMade: "4",
+                timesTagged: "1",
+                streak: "6 days",
+                taggedBy: "Kian Farouki",
+                summary: "Arjun finished the season in the top quarter of all competitors. He made four successful tags before being tagged by Kian Farouki."
+            },
+            "2025": {
+                rank: "11th",
+                percentile: "Top 3% of players",
+                survival: "30d 10h 59m",
+                players: "512",
+                tagsMade: "9",
+                timesTagged: "1",
+                streak: "18 days",
+                taggedBy: 'William "Theo" Lejas',
+                summary: "A major improvement from the previous season. Arjun reached the top 15 and recorded an eighteen-day survival streak."
+            },
+            "2026": {
+                rank: "3rd",
+                percentile: "Top 1% of players",
+                survival: "39d 1h 1m",
+                players: "536",
+                tagsMade: "14",
+                timesTagged: "1",
+                streak: "27 days",
+                taggedBy: "Michael Jofin",
+                summary: "Arjun had one of his strongest seasons, finishing third overall and making fourteen successful tags."
+            },
+            "2027": {
+                rank: "1st",
+                percentile: "Currently leading",
+                survival: "In progress",
+                players: "548",
+                tagsMade: "6",
+                timesTagged: "0",
+                streak: "Ongoing",
+                taggedBy: "Not yet tagged",
+                summary: "The season is still underway. Arjun is currently in first place and remains active in the competition."
+            }
+        };
+
+        const modal = document.getElementById("stats-modal");
+        const closeButton = document.getElementById("modal-close");
+
+        function openStats(year) {
+            const stats = seasonStats[year];
+            if (!stats) return;
+
+            document.getElementById("modal-title").textContent = year + " SEASON";
+            document.getElementById("modal-rank").textContent = stats.rank;
+            document.getElementById("modal-percentile").textContent = stats.percentile;
+            document.getElementById("modal-survival").textContent = stats.survival;
+            document.getElementById("modal-players").textContent = stats.players;
+            document.getElementById("modal-tags-made").textContent = stats.tagsMade;
+            document.getElementById("modal-times-tagged").textContent = stats.timesTagged;
+            document.getElementById("modal-streak").textContent = stats.streak;
+            document.getElementById("modal-tagged-by").textContent = stats.taggedBy;
+            document.getElementById("modal-summary").textContent = stats.summary;
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+            closeButton.focus();
+        }
+
+        document.querySelectorAll(".year-button, .result-card").forEach((button) => {
+            button.addEventListener("click", () => {
+                const year = button.dataset.year;
+
+                document.querySelectorAll(".year-button").forEach((tab) => {
+                    const selected = tab.dataset.year === year;
+                    tab.classList.toggle("active", selected);
+                    tab.setAttribute("aria-pressed", selected ? "true" : "false");
+                });
+
+                openStats(year);
+            });
+        });
+
+        function closeStats() {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        closeButton.addEventListener("click", closeStats);
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) closeStats();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modal.classList.contains("open")) {
+                closeStats();
+            }
+        });
+    </script>
+</body>
+</html>
