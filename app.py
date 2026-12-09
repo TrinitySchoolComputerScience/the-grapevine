@@ -56,6 +56,12 @@ def home():
         return redirect("/")
 
     return render_template("home.html")
+@app.route("/player")
+def player():
+    if not session.get("authenticated"):
+        return redirect("/")
+
+    return render_template("player.html")
 
 if __name__ == "__main__":
     app.run(port=3000, debug=True)
