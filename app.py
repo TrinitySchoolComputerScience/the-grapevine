@@ -91,6 +91,18 @@ def player():
 
     return render_template("player.html")
 
+@app.route("/agents")
+def agents():
+    return render_template("agents.html")
+
+@app.route("/years")
+def years():
+    return render_template("years.html")
+
+@app.route("/compare")
+def compare():
+    return render_template("compare.html")
+
 if __name__ == "__main__":
     initialize_db()
     app.run(port=3000, debug=True)
