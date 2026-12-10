@@ -4,22 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Grapevine - Player Profile</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-player.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>
+        function openNav() {
+            document.getElementById("menu").style.width = "250px";
+            document.getElementById("overlay").style.display = "block";
+        }
+
+        function closeNav() {
+            document.getElementById("menu").style.width = "0";
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
 </head>
 <body>
-    <header class="top-bar">
-        <div class="header-left">
-            <img class="menu-button" src="{{ url_for('static', filename='menu.png') }}" alt="Menu">
-            <img class="site-logo" src="{{ url_for('static', filename='logo.png') }}" alt="The Grapevine logo">
+     <div id="top-bar">
+        <div id="menu" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="#">Home</a>
+            <a href="#">Players</a>
+            <a href="#">Years</a>
+            <a href="#">Compare</a>
+            <a href="#">Badges</a>
         </div>
 
-        <h1 class="page-title">PLAYER PROFILE</h1>
+        <div id="left-section">
+            <button id="menu-button" onclick="openNav()">&#9776;</button>
+            <img id="logo-a" src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+        </div>
 
-        <div class="header-username">Arjun Dey</div>
-    </header>
+        <h1 id="title">PLAYER PROFILE</h1>
+
+        <button id="profile">My Profile</button>
+    </div>
+
+    <div id="overlay" onclick="closeNav()"></div>
 
     <main class="page-content">
         <nav class="year-tabs" aria-label="Player years">
