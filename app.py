@@ -83,6 +83,42 @@ def home():
         return redirect("/")
 
     return render_template("home.html")
+
+
+@app.route("/dev")
+def devpage():
+    if not session.get("authenticated"):
+        return redirect("/")
+
+    db = get_db()
+    agents = db.execute("SELECT * FROM agents").fetchall()
+    db.close()
+        
+    return render_template("devpage.html", agents=agents)
+
+@app.route("/dev/add", methods=["GET", "POST"])
+def add_agent():
+    if not session.get("authenticated"):
+        return redirect("/")
+
+    if request.method == "POST":
+        name = request.form["name"]
+        dedication = request.form["dedication_value"]
+
+        db = get_db()
+
+        db.execute("""
+            INSERT INTO agents (name, dedication_value)
+            VALUES (?, ?)
+        """, (name, dedication))
+
+        db.commit()
+        db.close()
+
+        return redirect("/dev")
+
+    return render_template("add_agent.html")
+
     
 @app.route("/player")
 def player():
