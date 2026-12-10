@@ -1,12 +1,15 @@
 from flask import Flask, request, jsonify, render_template, session, redirect, url_for
 from google.oauth2 import id_token # run python3 -m pip install google-auth
 from google.auth.transport import requests
+from dotenv import load_dotenv # run python3 -m pip install python-dotenv
+load_dotenv()
 
 import os
+import sqlite3 
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "4V1Y4N-P4ND4Y")
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 
 @app.route("/")
 def index():
@@ -18,6 +21,26 @@ exception_emails = [
     "deyarjun99@gmail.com", "bretxhuang@gmail.com"
 ]
 
+def get_db():
+    folder = os.path.dirname(os.path.abspath(__file__))
+    database_path = os.path.join(folder, "database.db")
+    
+    db = sqlite3.connect(database_path)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    return db
+
+def initialize_db():
+    folder = os.path.dirname(os.path.abspath(__file__))
+    schema_path = os.path.join(folder, "schema.sql")
+
+    db = get_db()
+
+    with open(schema_path, "r") as file:
+            db.executescript(file.read())
+    
+    db.close()
+
 def verify(token):
     try:
         payload = id_token.verify_oauth2_token(token, requests.Request(), CLIENT_ID)
@@ -26,27 +49,31 @@ def verify(token):
         domain = payload.get("hd")
 
         if not payload.get("email_verified"):
-            return False
+            return None
 
         if domain != "trinityschoolnyc.org" and email not in exception_emails:
-            return False
+            return None
 
         print("Hello, " + name + "!")
         print("Email: " + email)
-        return True
+        return payload
 
     except ValueError:
-        return False
+        return None
 
 @app.route("/verify", methods=["POST"])
 def verify_user():
     token = request.json.get("token")
-    approved = verify(token)
+    payload = verify(token)
 
-    if not approved:
+    if not payload:
         return jsonify({"message": "Access denied. Use a Trinity account."}), 401
 
+    session.clear()
     session["authenticated"] = True
+    session["google_sub"] = payload["sub"] # Google account identifier
+    session["email"] = payload["email"]
+    session["name"] = payload["name"]
 
     return jsonify({"message": "Access granted. Welcome to the Grapevine."})
 
@@ -56,6 +83,7 @@ def home():
         return redirect("/")
 
     return render_template("home.html")
+    
 @app.route("/player")
 def player():
     if not session.get("authenticated"):
@@ -64,4 +92,5 @@ def player():
     return render_template("player.html")
 
 if __name__ == "__main__":
+    initialize_db()
     app.run(port=3000, debug=True)
