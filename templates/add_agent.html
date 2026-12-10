@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %} Add Year {% endblock %}
+
+{% block content %}
+
+<h2>Add Year Statistics</h2>
+
+<form method="POST">
+    <label for="agent_id">Agent:</label>
+    <select name="agent_id" id="agent_id" required>
+        {% for agent in agents %}
+        <option value="{{ agent['id'] }}">
+            {{ agent['name'] }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label for="year">Year:</label>
+    <input type="number" name="year" id="year" required>
+
+    <label for="placement">Placement:</label>
+    <input type="number" name="placement" id="placement">
+
+    <label for="survival_time_secs">Survival Time (seconds):</label>
+    <input type="number" name="survival_time_secs"
+           id="survival_time_secs" min="0">
+
+    <button type="submit">Save Season</button>
+
+</form>
+
+{% endblock %}
