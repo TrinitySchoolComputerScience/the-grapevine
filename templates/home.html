@@ -19,11 +19,10 @@
     <div id="top-bar">
         <div id="menu" class="sidebar">
             <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-            <a href="#">Home</a>
-            <a href="#">Players</a>
-            <a href="#">Years</a>
-            <a href="#">Compare</a>
-            <a href="#">Badges</a>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('agents') }}">Agents</a>
+            <a href="{{ url_for('years') }}">Years</a>
+            <a href="{{ url_for('compare') }}">Compare</a>
         </div>
 
         <div id="left-section">
