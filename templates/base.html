@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>The Grapevine - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-base.css') }}">
+    <script>
+        function openNav() {
+            document.getElementById("menu").style.width = "250px";
+            document.getElementById("overlay").style.display = "block";
+        }
+
+        function closeNav() {
+            document.getElementById("menu").style.width = "0";
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+</head>
+<body>
+    <div id="top-bar">
+        <div id="menu" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('agents') }}">Agents</a>
+            <a href="{{ url_for('years') }}">Years</a>
+            <a href="{{ url_for('compare') }}">Compare</a>
+        </div>
+
+        <div id="left-section">
+            <button id="menu-button" onclick="openNav()">&#9776;</button>
+            <img id="logo-a" src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+        </div>
+
+        <button id="profile">My Profile</button>
+    </div>
+
+    <div id="overlay" onclick="closeNav()"></div>
+
+    <br><br>
+
+  </div>
+
+</body>
+</html>
