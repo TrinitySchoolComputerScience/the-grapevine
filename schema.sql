@@ -3,9 +3,7 @@ PRAGMA foreign_keys = ON;
 /* Players */
 CREATE TABLE IF NOT EXISTS agents (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
- name TEXT NOT NULL,
- portrait BLOB,
- portrait_type TEXT,
+ name TEXT NOT NULL
 );
 
 /* Years */
@@ -37,7 +35,7 @@ CREATE TABLE IF NOT EXISTS tags (
     timestamp TEXT,
 
     FOREIGN KEY (year_id) REFERENCES years(id),
-    FOREIGN KEY (agent_id) REFERENCES agents(id),
+    FOREIGN KEY (agent_id) REFERENCES agents(id)
 );
 
 /* Spider Chart */
@@ -45,10 +43,8 @@ CREATE TABLE IF NOT EXISTS stats (
     agent_id INTEGER NOT NULL,
     year_id INTEGER,
     dedication REAL, 
-    PRIMARY KEY (agent_id, year_id)
+    PRIMARY KEY (agent_id, year_id),
  
     FOREIGN KEY (agent_id) REFERENCES agents(id),
     FOREIGN KEY (year_id) REFERENCES years(id)
-)
-
-
+);
