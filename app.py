@@ -91,9 +91,15 @@ def devpage():
         return redirect("/")
 
     db = get_db()
-    agents = db.execute("SELECT * FROM agents").fetchall()
+
+    agents = db.execute("""
+        SELECT agents.id, agents.name, stats.dedication
+        FROM agents
+        LEFT JOIN stats ON agents.id = stats.agent_id
+    """).fetchall()
+
     db.close()
-        
+
     return render_template("devpage.html", agents=agents)
 
 @app.route("/dev/add", methods=["GET", "POST"])
@@ -103,10 +109,11 @@ def add_agent():
 
     if request.method == "POST":
         name = request.form["name"]
-        dedication = request.form["dedication_value"]
+        year = int(request.form["year"])
+        placement = request.form["placement"]
+        dedication = float(request.form["dedication_value"])
 
         db = get_db()
-
         cursor = db.execute("""
             INSERT INTO agents (name)
             VALUES (?)
@@ -115,16 +122,30 @@ def add_agent():
         agent_id = cursor.lastrowid
 
         db.execute("""
-            INSERT INTO stats (agent_id, dedication)
-            VALUES (?, ?)
-        """, (agent_id, dedication))
+            INSERT INTO years (year)
+            VALUES (?)
+        """, (year,))
+
+        year_id = db.execute("""
+            SELECT id FROM years WHERE year = ?
+        """, (year,)).fetchone()["id"]
+
+        db.execute("""
+            INSERT INTO agent_years (agent_id, year_id, placement)
+            VALUES (?, ?, ?)
+        """, (agent_id, year_id, placement or None))
+
+        db.execute("""
+            INSERT INTO stats (agent_id, year_id, dedication)
+            VALUES (?, ?, ?)
+        """, (agent_id, year_id, dedication))
 
         db.commit()
         db.close()
 
         return redirect("/dev")
 
-    return render_template("add_agent.html")
+    return render_template("add_agents.html")
     
 @app.route("/player")
 def player():
