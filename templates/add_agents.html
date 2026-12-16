@@ -1,33 +1,29 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
-{% block title %} Add Year {% endblock %}
+{% block content %} 
+    <h1> {% block title %} Add a New Agent {% endblock %} </h1>
+    <div class="create">
+        <form method="post"> 
+            <label for="agent_name">Agent:</label> 
+            <br> 
+            <input type="text" id="agent_name" name="name" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('name', '') }}">
+            <br><br>
 
-{% block content %}
+            <label for="year">Year 1:</label> 
+            <br> 
+            <input type="number" id="year" name="year" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('year', '') }}">
+            <br><br>
 
-<h2>Add Year Statistics</h2>
+            <label for="placement">Placement</label> 
+            <br> 
+            <input type="number" id="placement" name="placement" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('placement', '') }}"> 
+            <br><br>
 
-<form method="POST">
-    <label for="agent_id">Agent:</label>
-    <select name="agent_id" id="agent_id" required>
-        {% for agent in agents %}
-        <option value="{{ agent['id'] }}">
-            {{ agent['name'] }}
-        </option>
-        {% endfor %}
-    </select>
-
-    <label for="year">Year:</label>
-    <input type="number" name="year" id="year" required>
-
-    <label for="placement">Placement:</label>
-    <input type="number" name="placement" id="placement">
-
-    <label for="survival_time_secs">Survival Time (seconds):</label>
-    <input type="number" name="survival_time_secs"
-           id="survival_time_secs" min="0">
-
-    <button type="submit">Save Season</button>
-
-</form>
-
+            <label for="dedication_value">Dedication:</label>
+            <br>
+            <input type="number" id="dedication_value" name="dedication_value">
+            <br><br>
+        <button type="submit">Create Agent</button> 
+        </form> 
+    </div>
 {% endblock %}
