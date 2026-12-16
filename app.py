@@ -107,10 +107,17 @@ def add_agent():
 
         db = get_db()
 
+        cursor = db.execute("""
+            INSERT INTO agents (name)
+            VALUES (?)
+        """, (name,))
+
+        agent_id = cursor.lastrowid
+
         db.execute("""
-            INSERT INTO agents (name, dedication_value)
+            INSERT INTO stats (agent_id, dedication)
             VALUES (?, ?)
-        """, (name, dedication))
+        """, (agent_id, dedication))
 
         db.commit()
         db.close()
@@ -118,7 +125,6 @@ def add_agent():
         return redirect("/dev")
 
     return render_template("add_agent.html")
-
     
 @app.route("/player")
 def player():
