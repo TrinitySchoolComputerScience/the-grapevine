@@ -1,0 +1,153 @@
+.profile {
+    width: 85%;
+    margin: 0px auto;
+    color: #02ff00;
+    font-family: "Press Start 2P", system-ui;
+    text-align: center;
+}
+
+.year-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.year-btns button {
+    flex: 1;
+    padding: 15px;
+    background-color: #02ff00;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: "Press Start 2P", system-ui;
+    cursor: pointer;
+}
+
+.year-btns button:hover {
+    background-color: #6aa84fff;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 1fr 2.3fr;
+    gap: 15px;
+}
+
+.profile-card {
+    border: 2px solid white;
+    border-radius: 10px;
+
+    padding: 15px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+    gap: 10px;
+
+    color: #02ff00;
+    font-family: "Press Start 2P", system-ui;
+    text-align: center;
+}
+
+.agent-icon {
+    width: 120px;
+    height: 120px;
+    border: 2px solid white;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 35px;
+}
+
+.profile-card h3 {
+    font-size: 30px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.year-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.year-card {
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 20px;
+    scroll-margin-top: 20px;
+}
+
+.year-card p {
+    font-size: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 8px;
+}
+
+.year-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.year-popup-content {
+    position: relative;
+    width: 60%;
+    max-height: 80%;
+    overflow-y: auto;
+    padding: 30px;
+    border: 2px solid white;
+    border-radius: 15px;
+    background-color: black;
+    color: #02ff00;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.year-popup-content h1 {
+    font-family: "Press Start 2P", system-ui;
+    text-decoration: underline;
+}
+
+.year-popup-content h3 {
+    text-decoration: underline;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #02ff00;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.year-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card,
+.tag-history,
+.final-rank {
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 15px;
+}
