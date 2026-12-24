@@ -1,0 +1,67 @@
+.container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    width: 95%;
+    margin: 25px auto;
+}
+
+.agent-icon {
+    width: 90px;
+    height: 90px;
+    border: 2px solid white;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.agent-box {
+    border: 2px solid white;
+    border-radius: 10px;
+
+    padding: 15px;
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+    color: #02ff00;
+    font-family: "Press Start 2P", system-ui;
+    text-align: center;
+}
+
+.agent-box a {
+    color: #02ff00;
+    text-decoration: none;
+}
+.agent-box a:hover {
+    color: white;
+}
+
+.agent-search {
+    text-align: center;
+}
+
+#search-bar {
+    width: 40%;
+    padding: 15px;
+    font-size: 20px;
+    color: #02ff00;
+    background-color: black;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-family: "Courier New", monospace;
+    text-align: center;
+}
+
+#search-bar::placeholder {
+    color: #02ff00;
+    opacity: 0.7;
+}
