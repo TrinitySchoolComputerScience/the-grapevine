@@ -123,15 +123,38 @@ body {
 
 #profile {
     display: flex;
-    height: 80px;
-    align-items: center;
-    font-size: 16px;
-    color: #02ff00;
-    font-weight: 600;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-right: 30px;
+    padding: 10px;
+
+    height: 50px;
+    font-size: 16px;
+    font-weight: 600;
+
+    border: 2px solid white;
     border-color: white;
     border-radius: 10px;
+
+    background-color: black;
+    color: #02ff00;
+    width: 10%;
+    font-family: 'Courier New', Courier, monospace;
+    text-decoration: none;
+}
+
+#profile:hover {
+    color: white;
+}
+
+.marquee {
+    font-family: 'Courier New', Courier, monospace;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #02ff00;
+    font-size: 20px;
 }
 
 .marquee {
@@ -144,8 +167,9 @@ body {
 }
 
 .marquee-content {
-    padding-top: 20px;
-    padding-right: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 20px 10px 0 0;
 }
 
 .marquee-track {
