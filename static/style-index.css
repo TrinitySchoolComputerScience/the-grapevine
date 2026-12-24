@@ -30,8 +30,9 @@ body {
 }
 
 .marquee-content {
-    padding-top: 20px;
-    padding-right: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 20px 10px 0 0;
 }
 
 .marquee-track {
