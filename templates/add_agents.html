@@ -1,29 +1,139 @@
 {% extends 'base.html' %}
 
-{% block content %} 
-    <h1> {% block title %} Add a New Agent {% endblock %} </h1>
+{% block navbar_title %} Add Agent {% endblock %}
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-add_agents.css') }}"> {% endblock %}
+
+{% block content %}
+
     <div class="create">
-        <form method="post"> 
-            <label for="agent_name">Agent:</label> 
-            <br> 
-            <input type="text" id="agent_name" name="name" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('name', '') }}">
-            <br><br>
+        <form method="post">
+            <div class="general">
+                <h2>General</h2>
 
-            <label for="year">Year 1:</label> 
-            <br> 
-            <input type="number" id="year" name="year" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('year', '') }}">
-            <br><br>
+                <label for="agent_name">Agent Name:</label>
+                <br>
+                <input type="text" id="agent_name" name="name" value="{{ request.form.get('name', '') }}" autocomplete="off" required>
+                <br><br>
 
-            <label for="placement">Placement</label> 
-            <br> 
-            <input type="number" id="placement" name="placement" placeholder="Lorem ipsum dolor sit amet." value="{{ request.form.get('placement', '') }}"> 
-            <br><br>
+                <label for="dedication_value">Dedication:</label>
+                <br>
+                <input type="number" id="dedication_value" name="dedication_value" placeholder="Enter a number from 0 to 100..." min="0" max="100" autocomplete="off" required>
+            </div>
+            
+            <div class="freshman">
+                <h2>Freshman Year Stats</h2>
 
-            <label for="dedication_value">Dedication:</label>
-            <br>
-            <input type="number" id="dedication_value" name="dedication_value">
-            <br><br>
-        <button type="submit">Create Agent</button> 
-        </form> 
+                <label for="year1">Year:</label>
+                <br>
+                <input type="number" id="year1" name="year1" placeholder="YYYY" autocomplete="off">
+                <br><br>
+
+                <label for="placement1">Placement:</label>
+                <br>
+                <input type="number" id="placement1" name="placement1">
+                <br><br>
+
+                <label for="people_tagged1">People Tagged:</label>
+                <br>
+                <textarea id="people_tagged1" name="people_tagged1" placeholder="Enter one name per line..." autocomplete="off" rows="5" cols="30"></textarea>
+                <br><br>
+
+                <label for="tagged_by1">Tagged By:</label>
+                <br>
+                <input type="text" id="tagged_by1" name="tagged_by1" autocomplete="off">
+                <br><br>
+
+                <label for="tagged_on1">Tagged On:</label>
+                <br>
+                <input type="datetime-local" id="tagged_on1" name="tagged_on1" autocomplete="off">
+            </div>
+
+            <div class="sophomore">
+                <h2>Sophomore Year Stats</h2>
+
+                <label for="year2">Year:</label>
+                <br>
+                <input type="number" id="year2" name="year2" placeholder="YYYY" autocomplete="off">
+                <br><br>
+
+                <label for="placement2">Placement:</label>
+                <br>
+                <input type="number" id="placement2" name="placement2" autocomplete="off">
+                <br><br>
+
+                <label for="people_tagged2">People Tagged:</label>
+                <br>
+                <textarea id="people_tagged2" name="people_tagged2" placeholder="Enter one name per line..." autocomplete="off" rows="5" cols="30"></textarea>
+                <br><br>
+
+                <label for="tagged_by2">Tagged By:</label>
+                <br>
+                <input type="text" id="tagged_by2" name="tagged_by2" autocomplete="off">
+                <br><br>
+
+                <label for="tagged_on2">Tagged On:</label>
+                <br>
+                <input type="datetime-local" id="tagged_on2" name="tagged_on2" autocomplete="off">
+            </div>
+
+            <div class="junior">
+                <h2>Junior Year Stats</h2>
+
+                <label for="year3">Year:</label>
+                <br>
+                <input type="number" id="year3" name="year3" placeholder="YYYY" autocomplete="off">
+                <br><br>
+
+                <label for="placement3">Placement:</label>
+                <br>
+                <input type="number" id="placement3" name="placement3" autocomplete="off">
+                <br><br>
+
+                <label for="people_tagged3">People Tagged:</label>
+                <br>
+                <textarea id="people_tagged3" name="people_tagged3" placeholder="Enter one name per line..." autocomplete="off" rows="5" cols="30"></textarea>
+                <br><br>
+
+                <label for="tagged_by3">Tagged By:</label>
+                <br>
+                <input type="text" id="tagged_by3" name="tagged_by3" autocomplete="off">
+                <br><br>
+
+                <label for="tagged_on3">Tagged On:</label>
+                <br>
+                <input type="datetime-local" id="tagged_on3" name="tagged_on3" autocomplete="off">
+            </div>
+
+            <div class="senior">
+                <h2>Senior Year Stats</h2>
+
+                <label for="year4">Year:</label>
+                <br>
+                <input type="number" id="year4" name="year4" placeholder="YYYY" autocomplete="off">
+                <br><br>
+
+                <label for="placement4">Placement:</label>
+                <br>
+                <input type="number" id="placement4" name="placement4" autocomplete="off">
+                <br><br>
+
+                <label for="people_tagged4">People Tagged:</label>
+                <br>
+                <textarea id="people_tagged4" name="people_tagged4" placeholder="Enter one name per line..." autocomplete="off" rows="5" cols="30"></textarea>
+                <br><br>
+
+                <label for="tagged_by4">Tagged By:</label>
+                <br>
+                <input type="text" id="tagged_by4" name="tagged_by4" autocomplete="off">
+                <br><br>
+
+                <label for="tagged_on4">Tagged On:</label>
+                <br>
+                <input type="datetime-local" id="tagged_on4" name="tagged_on4" autocomplete="off">
+            </div>
+
+            <button id="create-btn" type="submit">Create Agent</button>
+
+        </form>
     </div>
 {% endblock %}
