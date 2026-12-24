@@ -1,0 +1,72 @@
+.create {
+   text-align: center;
+   color: #02ff00;
+   text-decoration: none;
+   font-family: "Courier New", 'Courier New', Courier, monospace;
+   font-size: 25px;
+}
+
+h2 {
+   text-decoration: underline;
+}
+
+.general {
+   border: 2px solid white;
+   border-radius: 10px;
+   padding: 20px;
+   margin: 20px auto;
+   padding-bottom: 65px;
+   width: 90%;
+}
+
+.freshman {
+   border: 2px solid white;
+   border-radius: 10px;
+   padding: 20px;
+   margin: 20px auto;
+   padding-bottom: 65px;
+   width: 90%;
+}
+
+.sophomore {
+   border: 2px solid white;
+   border-radius: 10px;
+   padding: 20px;
+   margin: 20px auto;
+   padding-bottom: 65px;
+   width: 90%;
+}
+
+.junior {
+   border: 2px solid white;
+   border-radius: 10px;
+   padding: 20px;
+   margin: 20px auto;
+   padding-bottom: 65px;
+   width: 90%;
+}
+
+.senior {
+   border: 2px solid white;
+   border-radius: 10px;
+   padding: 20px;
+   margin: 20px auto;
+   padding-bottom: 65px;
+   width: 90%;
+}
+
+#dedication_value {
+   width: 15%
+}
+
+#create-btn {
+   height: 80px;
+   font-size: 22px;
+   color: #02ff00;
+   font-weight: 600;
+   background-color: black;
+   border-color: white;
+   border-radius: 10px;
+   padding: 25px;
+   font-family: "Courier New", 'Courier New', Courier, monospace;
+}
