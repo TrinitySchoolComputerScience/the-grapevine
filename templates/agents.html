@@ -1,11 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agents</title>
-</head>
-<body>
-    <h1>Agents</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block navbar_title %} Agents {% endblock %}
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-agents.css') }}"> {% endblock %}
+
+{% block content %}
+
+<div class="agent-search">
+    <input type="text" id="search-bar" placeholder="Search agents..." autocomplete="off">
+</div>
+
+<div class="container">
+    {% for agent in agents %}
+        <div class="agent-box">
+            <div class="agent-icon">
+                {{ agent["name"].split()[0][0] }}{{ agent["name"].split()[-1][0] }}
+            </div>
+            <h3><a href="{{ url_for('agent_profile', agent_name=agent['name']) }}">{{ agent["name"] }}</a></h3>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+    document.getElementById("search-bar").addEventListener("input", function() {
+        let search = this.value.toLowerCase();
+        let agents = document.querySelectorAll(".agent-box");
+
+        agents.forEach(function(agent) {
+            let name = agent.querySelector("h3").textContent.toLowerCase();
+
+            if (name.startsWith(search)) {
+                agent.style.display = "flex";
+            } else {
+                agent.style.display = "none";
+            }
+        });
+    });
+</script>
+
+{% endblock %}
