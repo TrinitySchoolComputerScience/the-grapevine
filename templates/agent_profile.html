@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block navbar_title %} {{ agent["name"] }} {% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style-agent_profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile">
+    <div class="year-btns">
+        {% for year in years_data %}
+            <button onclick="openYearPopup('popup-{{ year.year }}')">
+                {{ year.year }}
+            </button>
+        {% endfor %}
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-card">
+            <div class="agent-icon">
+                {{ agent["name"].split()[0][0] }}{{ agent["name"].split()[-1][0] }}
+            </div>
+
+            <h3>{{ agent["name"] }}</h3>
+        </div>
+        
+        <div class="year-list">
+            {% for year in years_data %}
+                <div class="year-card" id="year-{{ year['year'] }}">
+                    <p><b>
+                        {% if year["placement"] %}
+                            {{ year["placement"] }}{% if year["placement"] % 10 == 1 and year["placement"] % 100 != 11 %}st{% elif year["placement"] % 10 == 2 and year["placement"] % 100 != 12 %}nd{% elif year["placement"] % 10 == 3 and year["placement"] % 100 != 13 %}rd{% else %}th{% endif %}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </b>
+                        in {{ year["year"] }}
+                    </p>
+                    <p><b>Survival Time: </b>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
+                    <p><b>Tagged By: </b>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% for year in years_data %}
+        <div class="year-popup" id="popup-{{ year['year'] }}" onclick="closeYearPopup(event, this)">
+            <div class="year-popup-content">
+                <button class="close-popup" onclick="closeYearPopup(event, this.parentElement.parentElement)">
+                    &times;
+                </button>
+
+                <h1>{{ year["year"] }}</h1>
+                <div class="final-rank">
+                    <h2>{{ year["placement"] if year["placement"] else "N/A" }} / {{ year["total_agents"] }} Agents</h2>
+                    <p>Top {{ "%.1f"|format(year["placement"] / year["total_agents"] * 100) if year["placement"] and year["total_agents"] else "N/A" }}% of agents</p>
+                </div>
+                <div class="year-stats">
+                    <div class="stat-card">
+                        <h3 id="stat-card-title">Survival Time</h3>
+                        <p>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="stat-card-title">Tagged On</h3>
+                        <p>{{ year["tagged_on_formatted"] if year["tagged_on_formatted"] else "N/A" }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="stat-card-title">Tagged By</h3>
+                        <p>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="stat-card-title">Number of Tags</h3>
+                        <p>{{ year["people_tagged"]|length }}</p>
+                    </div>
+                </div>
+                <br>
+                <div class="tag-history">
+                    <h3 id="stat-card-title">Tag History</h3>
+
+                    {% for person in year["people_tagged"] %}
+                        <p>{{ person }}</p>
+                    {% else %}
+                        <p>As barren as a desert. Skill issue?</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+    function openYearPopup(id) {
+        document.getElementById(id).style.display = "flex";
+    }
+
+    function closeYearPopup(event, popup) {
+        if (event.target === popup || event.target.classList.contains("close-popup")) {
+            popup.style.display = "none";
+        }
+    }
+</script>
+
+{% endblock %}
