@@ -4,6 +4,7 @@
     <title>The Grapevine - Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style-home.css') }}">
     <script>
+        
         function openNav() {
             document.getElementById("menu").style.width = "250px";
             document.getElementById("overlay").style.display = "block";
@@ -13,6 +14,31 @@
             document.getElementById("menu").style.width = "0";
             document.getElementById("overlay").style.display = "none";
         }
+      let hoverTimer;
+	  window.onload = function() {
+		const logo = document.getElementById("logo-a")
+		logo.addEventListener("mouseenter", function (){
+			hoverTimer = setTimeout(function() {
+				alert("Why are you doing this? Weirdo. Get a job.");
+			}, 20000);
+		});
+		logo.addEventListener("mouseleave", function(){
+			clearTimeout(hoverTimer);
+		});
+		const subtitle = document.getElementById("subtitle")
+		subtitle.addEventListener("click", function() {
+			let message = prompt("To type or not to type: ")
+			if (message !== null && message.trim() !== "") {
+				subtitle.textContent = message;
+			}
+			if(message!== null && message.trim().toLowerCase() == "may the odds be ever in your favor.") {
+				alert("Badge Unlocked: Honorable")
+			}
+            if(message!== null && message.trim().toLowerCase() == "why are you doing this? weirdo. get a job.") {
+				alert("Badge Unlocked: Unemployed")
+			}
+		})
+	  } 
     </script>
 </head>
 <body>
@@ -23,15 +49,17 @@
             <a href="{{ url_for('agents') }}">Agents</a>
             <a href="{{ url_for('years') }}">Years</a>
             <a href="{{ url_for('compare') }}">Compare</a>
-            <a href="{{ url_for('devpage') }}">Devpage</a>
+            {% if is_dev %}
+                <a href="{{ url_for('devpage') }}">Devpage</a>
+            {% endif %}
         </div>
 
         <div id="left-section">
             <button id="menu-button" onclick="openNav()">&#9776;</button>
-            <img id="logo-a" src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+            <a href="{{ url_for('home') }}"><img id="logo-a" src="{{ url_for('static', filename='logo.png') }}" alt="The Grapevine Logo" width="80" height="80"></a>
         </div>
 
-        <button id="profile">My Profile</button>
+        <a href="{{ url_for('my_profile') }}" id="profile">My Profile</a>
     </div>
 
     <div id="overlay" onclick="closeNav()"></div>
@@ -39,15 +67,15 @@
     <br><br>
 
     <div class="marquee">
-    <div class="marquee-track">
-        <div class="marquee-content">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        <div class="marquee-track">
+            <div class="marquee-content">
+                May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            </div>
         </div>
     </div>
-  </div>
 
   <h1 id="welcome-to">Welcome to</h1>
 
@@ -60,10 +88,10 @@
   <div class="marquee">
     <div class="marquee-track">
         <div class="marquee-content">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
         </div>
         <div class="marquee-content" aria-hidden="true">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
         </div>
     </div>
   </div>
