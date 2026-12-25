@@ -3,6 +3,9 @@
 <head>
     <title>The Grapevine - Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style-base.css') }}">
+
+    {% block css %}{% endblock %}
+
     <script>
         function openNav() {
             document.getElementById("menu").style.width = "250px";
@@ -23,22 +26,26 @@
             <a href="{{ url_for('agents') }}">Agents</a>
             <a href="{{ url_for('years') }}">Years</a>
             <a href="{{ url_for('compare') }}">Compare</a>
-            <a href="{{ url_for('devpage') }}">Devpage</a>
+            {% if is_dev %}
+                <a href="{{ url_for('devpage') }}">Devpage</a>
+            {% endif %}
         </div>
 
         <div id="left-section">
             <button id="menu-button" onclick="openNav()">&#9776;</button>
-            <img id="logo-a" src="static/logo.png" alt="The Grapevine Logo" width="80" height="80">
+            <a href="{{ url_for('home') }}"><img id="logo-a" src="{{ url_for('static', filename='logo.png') }}" alt="The Grapevine Logo" width="80" height="80"></a>
         </div>
 
-        <button id="profile">My Profile</button>
+        <h1 id="navbar-title">{% block navbar_title %}The Grapevine{% endblock %}</h1>
+        
+        <a href="{{ url_for('my_profile') }}" id="profile">My Profile</a>
     </div>
 
     <div id="overlay" onclick="closeNav()"></div>
 
     <br><br>
 
-  </div>
+    {% block content %}{% endblock %}
 
 </body>
 </html>
