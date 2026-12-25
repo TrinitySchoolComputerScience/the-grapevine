@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block navbar_title %} Search for Agent {% endblock %}
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-search_agent.css') }}"> {% endblock %}
+
+{% block content %}
+
+    <div class="create">
+
+        <form method="post">
+
+            <label for="agent_name">Agent Name:</label>
+            <br>
+            <input type="text" id="agent_name" name="agent_name" placeholder="Enter full name..." autocomplete="off" required>
+            <br><br>
+            {% if error %}
+                <script>alert("You good? Try again and spell the name right this time.");</script>
+            {% endif %}
+            <button id="search" type="submit">Search<div id="search-icon">⌕</div></button>
+        </form>
+    </div>
+{% endblock %}
