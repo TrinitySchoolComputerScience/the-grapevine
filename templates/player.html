@@ -19,6 +19,7 @@
             document.getElementById("overlay").style.display = "none";
         }
     </script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
      <div id="top-bar">
@@ -84,7 +85,68 @@
                     <span><strong>Tagged By:</strong> Not yet tagged</span>
                 </button>
             </div>
+
         </section>
+
+        <div id="spider-chart" style="width:550px;height:550px;"></div>
+
+        <script>
+        const data = [{
+            type: "scatterpolar",
+            closed: true,
+            r: [72, 91, 84, 78, 95, 72],
+            theta: ["Offense", "Vigilance", "Dedication", "Legacy", "Agility", "Offense"],
+            fill: "toself",
+            fillcolor: "rgba(0, 255, 0, 0.35)",
+            line: {
+                color: "lime",
+                width: 3
+            }
+        }];
+
+        const layout = {
+            paper_bgcolor: "black",
+            plot_bgcolor: "black",
+            showlegend: false,
+
+            polar: {
+                bgcolor: "black",
+
+                domain: {
+                    x: [0.1, 0.9],
+                    y: [0.1, 0.9]
+                },
+
+                radialaxis: {
+                    visible: true,
+                    showticklabels: false,
+                    range: [0, 100],
+                    gridcolor: "gray"
+                },
+
+                angularaxis: {
+                    color: "white",
+                    gridcolor: "gray"
+                }
+            },
+
+            font: {
+                color: "white",
+                family: "Courier New"
+            },
+
+            margin: {
+                l: 80,
+                r: 80,
+                t: 80,
+                b: 80
+            }
+        };
+
+        Plotly.newPlot("spider-chart", data, layout, {
+            displayModeBar: false
+        });
+        </script>
 
         <div class="profile-footer">
             <a class="back-button" href="{{ url_for('home') }}">BACK TO HOMEPAGE <span>»</span></a>
