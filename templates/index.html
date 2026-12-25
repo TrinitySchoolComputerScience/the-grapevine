@@ -5,28 +5,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
     <title>The Grapevine - Login</title>
     <script>
-      let hoverTimer;
-	  window.onload = function() {
-		const logo = document.getElementById("logo-a")
-		logo.addEventListener("mouseenter", function (){
-			hoverTimer = setTimeout(function() {
-				alert("Why are you doing this?");
-			}, 20000);
-		});
-		logo.addEventListener("mouseleave", function(){
-			clearTimeout(hoverTimer);
-		});
-		const subtitle = document.getElementById("subtitle")
-		subtitle.addEventListener("click", function() {
-			let message = prompt("To type or not to type: ")
-			if (message !== null && message.trim() !== "") {
-				subtitle.textContent = message;
-			}
-			if(message!== null && message.trim().toLowerCase() == "may the odds be ever in your favor.") {
-				alert("Badge Unlocked: Honorable")
-			}
-		})
-	  }
       async function handleCredentialResponse(response) {
         const result = await fetch("/verify", {
           method: "POST",
@@ -63,15 +41,15 @@
     </div>
   <br><br>
   <div class="marquee">
-    <div class="marquee-track">
-        <div class="marquee-content">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+        <div class="marquee-track">
+            <div class="marquee-content">
+                May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            </div>
         </div>
     </div>
-  </div>
 
   <h1 id="welcome-to">Welcome to</h1>
 
@@ -84,10 +62,10 @@
   <div class="marquee">
     <div class="marquee-track">
         <div class="marquee-content">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
         </div>
         <div class="marquee-content" aria-hidden="true">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
+             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. 
         </div>
     </div>
   </div>
