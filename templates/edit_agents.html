@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block navbar_title %} Edit Agent {% endblock %}
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-edit_agents.css') }}"> {% endblock %}
+
+{% block content %}
+
+<div class="create">
+    <form method="post">
+       <div class="general">
+           <h2>General</h2>
+           <label for="agent_name">Agent Name:</label>
+           <br>
+           <input type="text" id="agent_name" name="name" value="{{ agent['name'] }}" autocomplete="off" required>
+           <br><br>
+
+           <label for="dedication_value">Dedication:</label>
+           <br>
+           <input type="number" id="dedication_value" name="dedication_value" value="{{ agent['dedication'] if agent['dedication'] is not none else '' }}" min="0" max="100" autocomplete="off" required>
+       </div>
+
+        {% for year in years_data %}
+        <div class="grades">
+            <h2>{{ year.title }} Stats</h2>
+
+            <label for="year{{ year.number }}">Year:</label>
+            <br>
+            <input type="number" id="year{{ year.number }}" name="year{{ year.number }}" value="{{ year.year }}" autocomplete="off">
+            <br><br>
+
+            <label for="placement{{ year.number }}">Placement:</label>
+            <br>
+            <input type="number" id="placement{{ year.number }}" name="placement{{ year.number }}" value="{{ year.placement }}" autocomplete="off">
+            <br><br>
+
+            <label for="people_tagged{{ year.number }}">People Tagged:</label>
+            <br>
+            <textarea id="people_tagged{{ year.number }}" name="people_tagged{{ year.number }}" placeholder="Enter one name per line." autocomplete="off" rows="5" cols="30">{{ year.people_tagged }}</textarea>
+            <br><br>
+
+            <label for="tagged_by{{ year.number }}">Tagged By:</label>
+            <br>
+            <input type="text" id="tagged_by{{ year.number }}" name="tagged_by{{ year.number }}" value="{{ year.tagged_by }}" autocomplete="off">
+            <br><br>
+
+            <label for="tagged_on{{ year.number }}">Tagged On:</label>
+            <br>
+            <input type="datetime-local" id="tagged_on{{ year.number }}" name="tagged_on{{ year.number }}" value="{{ year.tagged_on }}" autocomplete="off">
+       </div>
+
+        {% endfor %}
+
+        <button type="submit" id="edit-btn">Save Changes</button>
+
+    </form>
+
+    <form method="post" action="{{ url_for('remove_agent', agent_name=agent['name']) }}"
+          onsubmit="return confirm('Think carefully. Life is precious. Do you want to remove this agent\'s existence? No backsies.');">
+        <button type="submit" id="remove-btn">Remove Agent</button>
+    </form> 
+</div>
+
+{% endblock %}
