@@ -1,24 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>DevPage</title>
-</head>
+{% extends 'base.html' %}
 
-<body>
-    <h1>Agent Editing</h1>
+{% block navbar_title %} The Devpage {% endblock %}
 
-    <a href="{{ url_for('add_agent') }}">Add Agent</a>
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-devpage.css') }}"> {% endblock %}
 
-    {% for agent in agents %}
-        <div>
-            <h3>{{ agent["name"] }}</h3>
-            
-            <p>Dedication: {{ agent["dedication_value"] }}</p>
+{% block content %}
 
-            <a href="{{ url_for('edit_agent', agent_id=agent['id']) }}">
-                Edit
-            </a>
-        </div>
-    {% endfor %}
-</body>
-</html>
+    <h1>If you're on this page, you're pretty cool.</h1>
+    <h1>Here are your two choices!</h1>
+    <br>
+    <div id="btn"> 
+        <a href="{{ url_for('add_agent') }}"><img src="{{ url_for('static', filename='add_agent.png') }}" alt="Add Agent" width="15%" height="15%"><br><br>Add Agent</a>
+    </div>
+
+    <div id="btn">
+        <a href="{{ url_for('search_agent') }}"><img src="{{ url_for('static', filename='edit_agent.png') }}" alt="Edit Agent" width="20%" height="20%"><br><br>Edit Agent</a> 
+    </div>
+
+{% endblock %}
