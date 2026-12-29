@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block navbar_title %} About {% endblock %}
+
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='style-about.css') }}">{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <h2>I know what you're thinking at this very moment. Who were the cool, funny, awesome people who made this website?</h2>
+    <h2 id="header-bottom">No? Ah, well, I tried.</h2>
+    <div id="about-carousel"></div>
+    <p>The Grapevine was a passion project of mine, as a Sticker Tag enthusiast myself. Okay, maybe "enthusiast" doesn't fully encompass my love for the game. It's been a lot of fun, I have to say. You know, everything starts from a common source. Corruption. Indeed, I wanted to create a website that would allow people to share targets and automatically create a map of targets and taggers for me to see. Not my best idea, I'll admit. Probably wouldn't have worked to be honest; those that play the game enough wouldn't input their targets in to begin with. But as all great entrepreneurs do, I pivoted. It always irked me that people quickly forgot what happened and the only historical record was a website that's down for 85% of the year. "If the data exists, why not show it," I thought to myself. And thus, The Grapevine was born.</p>
+</div>
+{% endblock %}
