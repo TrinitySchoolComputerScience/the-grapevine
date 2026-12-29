@@ -1,0 +1,102 @@
+
+.badges-page {
+    width: 90%;
+    margin: 0px auto;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+.badges-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.badges-header p {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.badge-card {
+    border: 2px solid #02ff00;
+    padding: 25px;
+    min-height: 180px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.badge-card h2 {
+    font-family: 'Press Start 2P', cursive;
+    color: #02ff00;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0px;
+}
+
+.badge-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 0px;
+}
+
+.badge-status {
+    color: #02ff00;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.badge-status.locked {
+    color: gray;
+}
+
+.locked-description {
+    color: gray;
+    font-size: 20px;
+}
+
+.badge-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.badge-progress {
+    width: 250px;
+    height: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px auto;
+}
+
+.badge-progress-bar {
+    width: calc(var(--progress) * 1%);
+    height: 100%;
+    background-color: #02ff00;
+}
+
+.badge-icon.locked {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+@media (max-width: 800px) {
+    .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .badges-grid {
+        grid-template-columns: 1fr;
+    }
+}
