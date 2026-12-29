@@ -3,7 +3,7 @@
 <head>
     <title>The Grapevine - Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style-base.css') }}">
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='chrome_logo.jpg') }}?v=2">
     {% block css %}{% endblock %}
 
     <script>
@@ -26,6 +26,7 @@
             <a href="{{ url_for('agents') }}">Agents</a>
             <a href="{{ url_for('years') }}">Years</a>
             <a href="{{ url_for('compare') }}">Compare</a>
+            <a href="{{ url_for('about') }}">About</a>
             {% if is_dev %}
                 <a href="{{ url_for('devpage') }}">Devpage</a>
             {% endif %}
