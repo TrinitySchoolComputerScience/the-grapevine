@@ -1,0 +1,31 @@
+
+body {
+    background: black;
+    color: white;
+}
+
+.about-page {
+    width: 85%;
+    margin: 0px auto;
+}
+
+.about-page h2 {
+    color: #02ff00;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 16px;
+    line-height: 2;
+    text-align: center;
+}
+
+#header-bottom {
+    margin-bottom: 50px;
+}
+
+.about-page p {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    text-align: center;
+}
