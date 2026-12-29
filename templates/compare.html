@@ -1,11 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compare</title>
-</head>
-<body>
-    <h1>Compare</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block navbar_title %} Compare Agents {% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style-compare.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="compare">
+    <form method="POST">
+        <div class="compare-form">
+            <div class="agent-selects">
+                <div>
+                    <label for="agent1">Agent 1</label>
+                    <select name="agent1" id="agent1" required>
+                        <option value="">Choose an agent...</option>
+                        {% for agent in agents %}
+                            <option value="{{ agent.id }}"
+                                {% if agent.id|string == request.args.get("agent1") %}selected{% endif %}>
+                                {{ agent.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="agent2">Agent 2</label>
+                    <select name="agent2" id="agent2" required>
+                        <option value="">Choose an agent...</option>
+                        {% for agent in agents %}
+                            <option value="{{ agent.id }}">
+                                {{ agent.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <br>
+            <button type="submit">Compare</button>
+        </div>
+    </form>
+
+    {% if scores1 and scores2 %}
+
+        <div id="compare-chart"
+            data-names='{{ [agent1.name, agent2.name]|tojson }}'
+            data-scores='{{ [scores1, scores2]|tojson }}'>
+        </div>
+
+        <table class="comparison-table">
+            <tr>
+                <th>Stat</th>
+                <th>{{ agent1.name }}</th>
+                <th>{{ agent2.name }}</th>
+            </tr>
+
+            {% for metric in ["offense", "vigilance", "dedication", "legacy", "consistency"] %}
+                <tr>
+                    <td id="table_header">{{ metric.capitalize() }}</td>
+
+                    <td>
+                        {% if scores1[metric] >= scores2[metric] %}
+                            <strong>{{ scores1[metric]|int }}</strong>
+                        {% else %}
+                            {{ scores1[metric]|int }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if scores2[metric] >= scores1[metric] %}
+                            <strong>{{ scores2[metric]|int }}</strong>
+                        {% else %}
+                            {{ scores2[metric]|int }}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+    {% endif %}
+</div>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+<script>
+    const form = document.querySelector(".compare form");
+
+    form.addEventListener("submit", function(event) {
+        const agent1 = document.getElementById("agent1").value;
+        const agent2 = document.getElementById("agent2").value;
+
+        if (agent1 === agent2) {
+            event.preventDefault();
+            alert("You think I'm dumb? Two different agents... please.");
+        }
+    });
+
+    const chart = document.getElementById("compare-chart");
+
+    if (chart) {
+        const names = JSON.parse(chart.dataset.names);
+        const scores = JSON.parse(chart.dataset.scores);
+
+        const metrics = [
+            "Offense",
+            "Vigilance",
+            "Dedication",
+            "Legacy",
+            "Consistency"
+        ];
+
+        const data = [];
+
+        const colors = [
+            {
+                line: "lime",
+                fill: "rgba(0, 255, 0, 0.35)"
+            },
+            {
+                line: "cyan",
+                fill: "rgba(0, 255, 255, 0.25)"
+            }
+        ];
+
+        for (let i = 0; i < 2; i++) {
+            const scoresList = [
+                scores[i].offense,
+                scores[i].vigilance,
+                scores[i].dedication,
+                scores[i].legacy,
+                scores[i].consistency
+            ];
+
+            data.push({
+                type: "scatterpolar",
+                r: [...scoresList, scoresList[0]],
+                theta: [
+                    "Offense",
+                    "Vigilance",
+                    "Dedication",
+                    "Legacy",
+                    "Consistency",
+                    "Offense"
+                ],
+                fill: "toself",
+                hoverinfo: "skip",
+                fillcolor: colors[i].fill,
+                line: {
+                    color: colors[i].line,
+                    width: 3
+                },
+                name: names[i]
+            });
+        }
+
+        const layout = {
+            paper_bgcolor: "black",
+            plot_bgcolor: "black",
+            showlegend: true,
+            polar: {
+                bgcolor: "black",
+                radialaxis: {
+                    visible: true,
+                    showticklabels: false,
+                    range: [0, 100],
+                    gridcolor: "gray"
+                },
+                angularaxis: {
+                    color: "white",
+                    gridcolor: "gray",
+                    tickfont: {
+                        size: 20,
+                        color: "white"
+                    }
+                }
+            },
+            font: {
+                color: "white",
+                family: "Courier New"
+            },
+            margin: { l: 80, r: 80, t: 80, b: 80 }
+        };
+
+        Plotly.newPlot("compare-chart", data, layout);
+    }
+</script>
+
+{% endblock %}
