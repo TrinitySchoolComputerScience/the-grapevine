@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS agent_years (
     placement INTEGER,
     tagged_on TEXT,
     tagged_by TEXT,
+    status TEXT DEFAULT 'Played',
 
     PRIMARY KEY (agent_id, year_id),
     FOREIGN KEY (agent_id) REFERENCES agents(id),
@@ -45,4 +46,13 @@ CREATE TABLE IF NOT EXISTS stats (
     PRIMARY KEY (agent_id, year_id),
     FOREIGN KEY (agent_id) REFERENCES agents(id),
     FOREIGN KEY (year_id) REFERENCES years(id)
+);
+
+CREATE TABLE badges (
+    agent_id BIGINT NOT NULL,
+    badge_name TEXT NOT NULL,
+    unlocked_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    notified BOOLEAN DEFAULT FALSE,
+    PRIMARY KEY (agent_id, badge_name),
+    FOREIGN KEY (agent_id) REFERENCES agents(id)
 );
