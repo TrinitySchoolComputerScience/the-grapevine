@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block navbar_title %} {{ agent.name.split(' ')[0] }}'s Badge Collection {% endblock %}
+
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='style-badges.css') }}">{% endblock %}
+
+{% block content %}
+
+<div class="badges-page">
+    <div class="badges-header">
+        <p>{{ badges_acquired|length }} / {{ total_badges }} BADGES UNLOCKED</p>
+
+        <div class="badge-progress">
+            <div class="badge-progress-bar" style="--progress: {{ progress }};"></div>
+        </div>
+    </div>
+
+    <div class="badges-grid">
+        {% for badge in badges %}
+            <div class="badge-card">
+                <h2>{{ badge.name }}</h2>
+                {% if badge.name in viewer_badges_acquired %}
+                    <p>{{ badge.description }}</p>
+                {% else %}
+                    <p class="locked-description">???</p>
+                {% endif %}
+
+                {% if badge.name in badges_acquired %}
+                    <img class="badge-icon" src="{{ url_for('static', filename='badges/' + badge.image) }}">
+                {% else %}
+                    <img class="badge-icon locked" src="{{ url_for('static', filename='badges/' + badge.image) }}">
+                {% endif %}
+                <br>
+                {% if badge.name in badges_acquired %}
+                    <span class="badge-status">UNLOCKED</span>
+                {% else %}
+                    <span class="badge-status locked">LOCKED</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
