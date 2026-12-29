@@ -1,11 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Years</title>
-</head>
-<body>
-    <h1>Years</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block navbar_title %} Year Breakdowns {% endblock %}
+
+{% block css %} <link rel="stylesheet" href="{{ url_for('static', filename='style-years.css') }}"> {% endblock %}
+
+{% block content %}
+
+    <h1>Pick a year, any year.</h1>
+    <br>
+    <div class="btn">
+        <a href="{{ url_for('year_breakdown', year=2024) }}">2024</a>
+    </div>
+
+    <div class="btn">
+        <a href="{{ url_for('year_breakdown', year=2025) }}">2025</a>
+    </div>
+
+    <div class="btn">
+        <a href="{{ url_for('year_breakdown', year=2026) }}">2026</a>
+    </div>
+
+{% endblock %}
