@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block navbar_title %} {{ year }} Breakdown {% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style-day_breakdown.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="day-breakdown">
+    <div class="date-header">
+        <div class="day-navigation">
+            {% if previous_day %}
+                <a href="{{ url_for('day_breakdown', year=year, day=previous_day) }}">≪</a>
+            {% else %}
+                <span class="arrow-placeholder">≪</span>
+            {% endif %}
+
+            <h1>{{ formatted_date }}</h1>
+
+            {% if next_day %}
+                <a href="{{ url_for('day_breakdown', year=year, day=next_day) }}">≫</a>
+            {% else %}
+                <span class="arrow-placeholder">≫</span>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="tag-list">
+
+        {% for tag in tags %}
+            <div class="tag">
+                <p>{{ tag["message"] }}</p>
+                <p>{{ tag["timestamp"].strftime("%I:%M %p") }}</p>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
