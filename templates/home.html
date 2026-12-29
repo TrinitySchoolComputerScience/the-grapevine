@@ -3,16 +3,59 @@
 <head>
     <title>The Grapevine - Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style-home.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='chrome_logo.jpg') }}?v=2">
+    <script id="new-badges" type="application/json">{{ new_badges | tojson }}</script>
     <script>
         
         function openNav() {
             document.getElementById("menu").style.width = "250px";
             document.getElementById("overlay").style.display = "block";
         }
-
         function closeNav() {
             document.getElementById("menu").style.width = "0";
             document.getElementById("overlay").style.display = "none";
+        }
+
+        let badgeQueue = [];
+        let badgePopupShowing = false;
+
+        function displayNextBadgePopup() {
+            if (badgeQueue.length === 0) {
+                badgePopupShowing = false;
+                return;
+            }
+
+            badgePopupShowing = true;
+            let badgeName = badgeQueue.shift();
+
+            document.getElementById("badge-popup-name").textContent = badgeName;
+
+            let badgeImages = {
+                "Honorable": "honorable.png",
+                "Unemployed": "unemployed.png",
+                "In This Town, Everybody Goes Out Tagging, Except Me!": "huss.png",
+                "So You're Him": "him.png",
+                "True ConTENder": "contender.png"
+            };
+
+            document.getElementById("badge-popup-image").src =
+                "/static/badges/" + badgeImages[badgeName];
+
+            document.getElementById("badge-popup").style.display = "flex";
+        }
+
+        function showBadgePopup(badgeName) {
+            badgeQueue.push(badgeName);
+
+            if (!badgePopupShowing) {
+                displayNextBadgePopup();
+            }
+        }
+
+        function closeBadgePopup() {
+            document.getElementById("badge-popup").style.display = "none";
+            badgePopupShowing = false;
+            displayNextBadgePopup();
         }
       let hoverTimer;
 	  window.onload = function() {
@@ -26,19 +69,113 @@
 			clearTimeout(hoverTimer);
 		});
 		const subtitle = document.getElementById("subtitle")
-		subtitle.addEventListener("click", function() {
+		subtitle.addEventListener("click", function(event) {
+            if (event.target.id === "secret-s") {
+                return;
+            }
 			let message = prompt("To type or not to type: ")
 			if (message !== null && message.trim() !== "") {
 				subtitle.textContent = message;
 			}
-			if(message!== null && message.trim().toLowerCase() == "may the odds be ever in your favor.") {
-				alert("Badge Unlocked: Honorable")
-			}
-            if(message!== null && message.trim().toLowerCase() == "why are you doing this? weirdo. get a job.") {
-				alert("Badge Unlocked: Unemployed")
-			}
+			if (message !== null && message.trim().toLowerCase() == "may the odds be ever in your favor.") {
+                fetch("/unlock-badge", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        badge_name: "Honorable"
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message === "Badge unlocked!") {
+                        showBadgePopup("Honorable");
+                    }
+                });
+            }
+            if (message !== null && message.trim().toLowerCase() == "why are you doing this? weirdo. get a job.") {
+                fetch("/unlock-badge", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        badge_name: "Unemployed"
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message === "Badge unlocked!") {
+                        showBadgePopup("Unemployed");
+                    }
+                });
+            }
 		})
-	  } 
+        
+        let secretSequence = 0;
+
+        const secretH = document.getElementById("secret-h");
+        const secretV = document.getElementById("secret-v");
+        const secretS = document.getElementById("secret-s");
+
+        function resetSequence() {
+            secretSequence = 0;
+            secretH.style.color = "";
+            secretV.style.color = "";
+            secretS.style.color = "";
+        }
+
+        secretH.addEventListener("click", function() {
+            if (secretSequence === 0) {
+                secretH.style.color = "red";
+                secretSequence = 1;
+            } else {
+                resetSequence();
+            }
+        });
+
+        secretV.addEventListener("click", function() {
+            if (secretSequence === 1) {
+                secretV.style.color = "red";
+                secretSequence = 2;
+            } else {
+                resetSequence();
+            }
+        });
+
+        secretS.addEventListener("click", function() {
+            if (secretSequence === 2) {
+                secretS.style.color = "red";
+                secretSequence = 3;
+            } else if (secretSequence === 3) {
+                fetch("/unlock-badge", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        badge_name: "In This Town, Everybody Goes Out Tagging, Except Me!"
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message === "Badge unlocked!") {
+                        showBadgePopup("In This Town, Everybody Goes Out Tagging, Except Me!");
+                    }
+                });
+
+                resetSequence();
+            } else {
+                resetSequence();
+            }
+        });
+        let newBadges = JSON.parse(document.getElementById("new-badges").textContent);
+
+        newBadges.forEach(function(badgeName) {
+            showBadgePopup(badgeName);
+        });
+      };
     </script>
 </head>
 <body>
@@ -49,6 +186,7 @@
             <a href="{{ url_for('agents') }}">Agents</a>
             <a href="{{ url_for('years') }}">Years</a>
             <a href="{{ url_for('compare') }}">Compare</a>
+            <a href="{{ url_for('about') }}">About</a>
             {% if is_dev %}
                 <a href="{{ url_for('devpage') }}">Devpage</a>
             {% endif %}
@@ -79,21 +217,33 @@
 
   <h1 id="welcome-to">Welcome to</h1>
 
-  <h1 id="title">THE GRAPEVINE</h1>
+  <h1 id="title">T<span id="secret-h">H</span>E GRAPE<span id="secret-v">V</span>INE</h1>
 
   <div>
-    <p id="subtitle">A Trinity Sticker Tag Project</p>
+    <p id="subtitle">A Trinity <span id="secret-s">S</span>ticker Tag Project</p>
   </div>
 
   <div class="marquee">
     <div class="marquee-track">
         <div class="marquee-content">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
         </div>
         <div class="marquee-content" aria-hidden="true">
-             May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
+            May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor. May the odds be ever in your favor.
         </div>
     </div>
-  </div>
+</div>
+
+<div id="badge-popup" class="badge-popup">
+    <div class="badge-popup-content">
+        <span class="badge-popup-close" onclick="closeBadgePopup()">×</span>
+        <h2>BADGE UNLOCKED!</h2>
+        <p id="badge-popup-name"></p>
+        <img id="badge-popup-image" width="160">
+        <p class="badge-popup-subtitle">One down. However many more to go!</p>
+        <br>
+        <button onclick="closeBadgePopup()">CONTINUE</button>
+    </div>
+</div>
 </body>
 </html>
