@@ -29,19 +29,63 @@
         <div class="year-list">
             {% for year in years_data %}
                 <div class="year-card" id="year-{{ year['year'] }}">
-                    <p><b>
-                        {% if year["placement"] %}
-                            {{ year["placement"] }}{% if year["placement"] % 10 == 1 and year["placement"] % 100 != 11 %}st{% elif year["placement"] % 10 == 2 and year["placement"] % 100 != 12 %}nd{% elif year["placement"] % 10 == 3 and year["placement"] % 100 != 13 %}rd{% else %}th{% endif %}
-                        {% else %}
-                            N/A
-                        {% endif %}
-                    </b>
-                        in {{ year["year"] }}
-                    </p>
-                    <p><b>Survival Time: </b>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
-                    <p><b>Tagged By: </b>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
+                    {% if year["status"] == "Opted Out" or year["status"] == "Retired" %}
+                        <p><b>{{ year["status"] }}</b> in {{ year["year"] }}</p>
+                    {% else %}
+                        <p><b>
+                            {% if year["placement"] %}
+                                {{ year["placement"] }}{% if year["placement"] % 10 == 1 and year["placement"] % 100 != 11 %}st{% elif year["placement"] % 10 == 2 and year["placement"] % 100 != 12 %}nd{% elif year["placement"] % 10 == 3 and year["placement"] % 100 != 13 %}rd{% else %}th{% endif %}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </b>
+                            in {{ year["year"] }}
+                        </p>
+                        <p><b>Survival Time: </b>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
+                        <p><b>Tagged By: </b>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
+                    {% endif %}
                 </div>
             {% endfor %}
+        </div>
+    </div>
+
+    <div class="chart-and-info">
+        <div id="spider-chart"
+            data-scores='{{ [offense, vigilance, dedication, legacy, consistency]|tojson }}'>
+        </div>
+
+        <button class="info-button" onclick="openMetricPopup()">Stats</button>
+    </div>
+    <div class="bottom-buttons">
+        <a href="{{ url_for('badge_collection', agent_id=agent['id']) }}" class="badge-button">
+            Badges
+        </a>
+        <a href="{{ url_for('compare', agent1=agent['id']) }}" class="compare-button">
+            Compare
+        </a>
+    </div>
+
+    <div id="metric-popup" class="metric-popup">
+        <div class="metric-popup-content">
+            <button class="close-popup" onclick="closeMetricPopup()">
+                &times;
+            </button>
+
+            <div id="metric-menu">
+                <h2>For the nerds out there.</h2>
+                <button onclick="showMetricInfo('Offense')">Offense</button>
+                <button onclick="showMetricInfo('Vigilance')">Vigilance</button>
+                <button onclick="showMetricInfo('Dedication')">Dedication</button>
+                <button onclick="showMetricInfo('Legacy')">Legacy</button>
+                <button onclick="showMetricInfo('Consistency')">Consistency</button>
+            </div>
+
+            <div id="metric-details" style="display: none;">
+                <h2 id="metric-title"></h2>
+                <b><p id="metric-description"></p></b>
+                <div id="metric-calculation"></div>
+                <button class="back-button" onclick="backToMetricMenu()">Back</button>
+            </div>
         </div>
     </div>
 
@@ -52,47 +96,63 @@
                     &times;
                 </button>
 
-                <h1>{{ year["year"] }}</h1>
-                <div class="final-rank">
-                    <h2>{{ year["placement"] if year["placement"] else "N/A" }} / {{ year["total_agents"] }} Agents</h2>
-                    <p>Top {{ "%.1f"|format(year["placement"] / year["total_agents"] * 100) if year["placement"] and year["total_agents"] else "N/A" }}% of agents</p>
-                </div>
-                <div class="year-stats">
-                    <div class="stat-card">
-                        <h3 id="stat-card-title">Survival Time</h3>
-                        <p>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
+                {% if year["status"] == "Opted Out" or year["status"] == "Retired" %}
+                    <h1>{{ year["year"] }}</h1>
+                    <br>
+                    <div class="status-message">
+                        {{ year["status"]|upper }}
+                    </div>
+                    <br>
+                {% else %}
+                    <h1>{{ year["year"] }}</h1>
+
+                    {% if personal_best is not none and year["placement"] == personal_best %}
+                        <div class="personal-best-banner"> ヽ(•‿•)ノ PERSONAL BEST!!! ヽ(•‿•)ノ</div>
+                    {% endif %}
+
+                    <div class="final-rank">
+                        <h2>{{ year["placement"] if year["placement"] else "N/A" }} / {{ year["total_agents"] }} Agents</h2>
+                        <p>Top {{ "%.1f"|format(year["placement"] / year["total_agents"] * 100) if year["placement"] and year["total_agents"] else "N/A" }}% of agents</p>
                     </div>
 
-                    <div class="stat-card">
-                        <h3 id="stat-card-title">Tagged On</h3>
-                        <p>{{ year["tagged_on_formatted"] if year["tagged_on_formatted"] else "N/A" }}</p>
-                    </div>
+                    <div class="year-stats">
+                        <div class="stat-card">
+                            <h3 id="stat-card-title">Survival Time</h3>
+                            <p>{{ year["survival_time"] if year["survival_time"] else "N/A" }}</p>
+                        </div>
 
-                    <div class="stat-card">
-                        <h3 id="stat-card-title">Tagged By</h3>
-                        <p>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
-                    </div>
+                        <div class="stat-card">
+                            <h3 id="stat-card-title">Tagged On</h3>
+                            <p>{{ year["tagged_on_formatted"] if year["tagged_on_formatted"] else "N/A" }}</p>
+                        </div>
 
-                    <div class="stat-card">
-                        <h3 id="stat-card-title">Number of Tags</h3>
-                        <p>{{ year["people_tagged"]|length }}</p>
-                    </div>
-                </div>
-                <br>
-                <div class="tag-history">
-                    <h3 id="stat-card-title">Tag History</h3>
+                        <div class="stat-card">
+                            <h3 id="stat-card-title">Tagged By</h3>
+                            <p>{{ year["tagged_by"] if year["tagged_by"] else "N/A" }}</p>
+                        </div>
 
-                    {% for person in year["people_tagged"] %}
-                        <p>{{ person }}</p>
-                    {% else %}
-                        <p>As barren as a desert. Skill issue?</p>
-                    {% endfor %}
-                </div>
+                        <div class="stat-card">
+                            <h3 id="stat-card-title">Number of Tags</h3>
+                            <p>{{ year["people_tagged"]|length }}</p>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="tag-history">
+                        <h3 id="stat-card-title">Tag History</h3>
+
+                        {% for person in year["people_tagged"] %}
+                            <p>{{ person }}</p>
+                        {% else %}
+                            <p>As barren as a desert. Skill issue?</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
     {% endfor %}
 </div>
 
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <script>
     function openYearPopup(id) {
         document.getElementById(id).style.display = "flex";
@@ -103,6 +163,108 @@
             popup.style.display = "none";
         }
     }
+
+    const scores = JSON.parse(
+        document.getElementById("spider-chart").dataset.scores
+    );
+
+    const data = [{
+        type: "scatterpolar",
+        r: [...scores, scores[0]],
+        theta: [
+            "Offense",
+            "Vigilance",
+            "Dedication",
+            "Legacy",
+            "Consistency",
+            "Offense"
+        ],
+        fill: "toself",
+        hoverinfo: "skip",
+        fillcolor: "rgba(0, 255, 0, 0.35)",
+        line: { color: "lime", width: 3 }
+    }];
+
+    const layout = {
+        paper_bgcolor: "black",
+        plot_bgcolor: "black",
+        showlegend: false,
+        polar: {
+            bgcolor: "black",
+            radialaxis: {
+                visible: true,
+                showticklabels: false,
+                range: [0, 100],
+                gridcolor: "gray"
+            },
+            angularaxis: {
+                color: "white",         
+                gridcolor: "gray",
+                tickfont: {
+                    size: 20,
+                    color: "white"
+                }
+            }
+        },
+        font: {
+            color: "white",
+            family: "Courier New"
+        },
+        margin: { l: 80, r: 80, t: 80, b: 80 }
+    };
+
+
+    const metricInfo = {
+        "Offense": {
+            description: "Uses total # of tags.",
+            calculation: "25+ tags = 100<br>20–24 tags = 80<br>15–19 tags = 60<br>10–14 tags = 40<br>5–9 tags = 20<br>0–4 tags = 0"
+        },
+        "Vigilance": {
+            description: "Uses average survival time.",
+            calculation: "25+ days = 100<br>20–24 days = 80<br>15–19 days = 60<br>10–14 days = 40<br>5–9 days = 20<br>0–4 days = 0"
+        },
+        "Dedication": {
+            description: "Based on vibes.",
+            calculation: "Stay on my good side. :)"
+        },
+        "Legacy": {
+            description: "Uses best placement and highest # of tags in a year.",
+            calculation: "Best placement: top 1 = 100, top 10 = 80, top 25 = 60, top 50 = 40, top 100 = 20.<br><br>Highest # of tags in 1 year: 12+ = 80, 9–11 = 60, 6–8 = 40, 3–5 = 20, 0–2 = 0."
+        },
+        "Consistency": {
+            description: "Uses average # of tags per year.",
+            calculation: "10+ average tags = 100<br>8–9 = 80<br>6–7 = 60<br>4–5 = 40<br>2–3 = 20<br>0–1 = 0"
+        }
+    };
+
+    function openMetricPopup() {
+    document.getElementById("metric-popup").style.display = "flex";
+    document.getElementById("metric-menu").style.display = "block";
+    document.getElementById("metric-details").style.display = "none";
+    }
+
+    function showMetricInfo(metric) {
+        document.getElementById("metric-menu").style.display = "none";
+        document.getElementById("metric-details").style.display = "block";
+
+        document.getElementById("metric-title").textContent = metric;
+        document.getElementById("metric-description").textContent = metricInfo[metric].description;
+        document.getElementById("metric-calculation").innerHTML = metricInfo[metric].calculation;
+    }
+
+    function backToMetricMenu() {
+        document.getElementById("metric-details").style.display = "none";
+        document.getElementById("metric-menu").style.display = "block";
+    }
+
+    function closeMetricPopup() {
+        document.getElementById("metric-popup").style.display = "none";
+    }
+
+    Plotly.newPlot("spider-chart", data, layout, {
+        displayModeBar: false,
+        responsive: true
+    });
 </script>
 
 {% endblock %}
