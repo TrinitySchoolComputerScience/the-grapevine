@@ -28,6 +28,15 @@
             <input type="number" id="year{{ year.number }}" name="year{{ year.number }}" value="{{ year.year }}" autocomplete="off">
             <br><br>
 
+            <label for="status{{ year.number }}">Season Status:</label>
+            <br>
+            <select id="status{{ year.number }}" name="status{{ year.number }}">
+                <option value="Played" {% if year.status == "Played" %}selected{% endif %}>Played</option>
+                <option value="Opted Out" {% if year.status == "Opted Out" %}selected{% endif %}>Opted Out</option>
+                <option value="Retired" {% if year.status == "Retired" %}selected{% endif %}>Retired</option>
+            </select>
+            <br><br>
+
             <label for="placement{{ year.number }}">Placement:</label>
             <br>
             <input type="number" id="placement{{ year.number }}" name="placement{{ year.number }}" value="{{ year.placement }}" autocomplete="off">
